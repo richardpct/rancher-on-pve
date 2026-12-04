@@ -18,6 +18,10 @@ write_files:
         less \
         bash-completion
 
+      #temporary workaround
+      echo 'kernel.apparmor_restrict_unprivileged_unconfined = 0' >> /etc/sysctl.d/99-rke2-apparmor.conf
+      sysctl --system
+
       eval ${registration_cmd} --etcd --controlplane
 
       echo 'DONE'

@@ -11,4 +11,5 @@ provider "helm" {
 provider "rancher2" {
   api_url   = "https://rancher.${var.my_domain}"
   bootstrap = true
+  timeout   = "300s"
 }

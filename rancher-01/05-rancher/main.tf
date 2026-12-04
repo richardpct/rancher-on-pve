@@ -6,7 +6,7 @@ module "rancher" {
   key_dns             = var.key_dns
   key_upstream        = var.key_upstream
   my_domain           = var.my_domain
-  kubernetes_version  = "v1.35.6+rke2r1"
+  kubernetes_version  = "v1.37.2+rke2r1"
   rancher_pass        = var.rancher_pass
   argocd_pass         = var.argocd_pass
   harbor_pass         = var.harbor_pass

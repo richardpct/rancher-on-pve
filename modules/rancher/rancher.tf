@@ -94,9 +94,13 @@ resource "helm_release" "rancher" {
 resource "null_resource" "wait_rancher_ready" {
   provisioner "local-exec" {
     command = <<EOF
-      while ! curl https://rancher.${var.my_domain}/ping; do
-        sleep 2
+      until [[ "$(curl -fs --max-time 2 "https://rancher.${var.my_domain}/ping")" == "pong" ]]; do
+        echo "Waiting for Rancher to be ready..."
+        sleep 5
       done
+
+      sleep 30
+
     EOF
   }
 

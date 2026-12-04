@@ -20,7 +20,6 @@ init: $(TERRAFORM_LOCK) ## Init
 .PHONY: apply
 apply: init ## Create the infrastructure
 	. $(SECRET_ENV) && \
-	gtime make apply -C ../04-upstream && \
 	gtime tofu apply -auto-approve -parallelism=1
 
 .PHONY: plan

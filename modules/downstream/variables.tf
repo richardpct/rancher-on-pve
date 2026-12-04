@@ -1,7 +1,7 @@
 locals {
   ubuntu_mirror    = "http://fr.archive.ubuntu.com/ubuntu/"
-  ubuntu_version   = "24.04"
-  ubuntu_name      = "noble"
+  ubuntu_version   = "26.04"
+  ubuntu_name      = "resolute"
   clone            = "ubuntu-${local.ubuntu_version}-cloudinit"
   master_cores     = 2
   worker_cores     = 2
