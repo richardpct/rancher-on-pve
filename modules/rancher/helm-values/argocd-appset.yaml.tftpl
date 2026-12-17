@@ -31,55 +31,92 @@ applications:
     revisionHistoryLimit: null
 
 applicationsets:
-  ceph-csi:
+  portworx:
     namespace: argocd
 
     goTemplate: true
     goTemplateOptions: ["missingkey=error"]
 
     generators:
-      - merge:
-          mergeKeys:
-            - name
-          generators:
-            - clusters:
-                selector:
-                  matchLabels:
-                    env: downstream
-            - list:
-                elements:
-                  - name: andromeda
-                  - name: phoenix
+      - clusters:
+          selector:
+            matchLabels:
+              env: downstream
 
     template:
       metadata:
-        name: 'ceph-csi-{{ .name }}'
+        name: 'portworx-{{ .name }}'
       spec:
         project: default
-        sources:
-          - repoURL: 'https://ceph.github.io/csi-charts'
-            chart: ceph-csi-cephfs
-            targetRevision: 3.18.2
-            helm:
-              valueFiles:
-                - $myrepo/ceph-csi/values.yaml
-              parameters:
-                - name: csiConfig[0].clusterID
-                  value: ${ceph_cluster_id}
-                - name: storageClass.clusterID
-                  value: ${ceph_cluster_id}
-          - repoURL: https://github.com/richardpct/helm-example.git
-            targetRevision: HEAD
-            ref: myrepo
+        source:
+          repoURL: 'https://github.com/richardpct/helm-example.git'
+          targetRevision: HEAD
+          path: portworx
         destination:
           name: '{{ .name }}'
-          namespace: ceph-csi
+          namespace: portworx
         syncPolicy:
           automated:
-            prune: true
+            prune: false
             selfHeal: true
           syncOptions:
-            - CreateNamespace=false
+            - CreateNamespace=true
+            - SkipDryRunOnMissingResource=true
+          retry:
+            limit: 5
+            backoff:
+              duration: 10s
+              factor: 2
+              maxDuration: 3m
+#  ceph-csi:
+#    namespace: argocd
+#
+#    goTemplate: true
+#    goTemplateOptions: ["missingkey=error"]
+#
+#    generators:
+#      - merge:
+#          mergeKeys:
+#            - name
+#          generators:
+#            - clusters:
+#                selector:
+#                  matchLabels:
+#                    env: downstream
+#            - list:
+#                elements:
+#                  - name: andromeda
+#                  - name: phoenix
+#
+#    template:
+#      metadata:
+#        name: 'ceph-csi-{{ .name }}'
+#      spec:
+#        project: default
+#        sources:
+#          - repoURL: 'https://ceph.github.io/csi-charts'
+#            chart: ceph-csi-cephfs
+#            targetRevision: 3.18.2
+#            helm:
+#              valueFiles:
+#                - $myrepo/ceph-csi/values.yaml
+#              parameters:
+#                - name: csiConfig[0].clusterID
+#                  value: ${ceph_cluster_id}
+#                - name: storageClass.clusterID
+#                  value: ${ceph_cluster_id}
+#          - repoURL: https://github.com/richardpct/helm-example.git
+#            targetRevision: HEAD
+#            ref: myrepo
+#        destination:
+#          name: '{{ .name }}'
+#          namespace: ceph-csi
+#        syncPolicy:
+#          automated:
+#            prune: true
+#            selfHeal: true
+#          syncOptions:
+#            - CreateNamespace=false
 
   cilium-l2:
     namespace: argocd
@@ -101,9 +138,9 @@ applicationsets:
                   - name: andromeda
                     start_cilium_vip: "192.168.1.101"
                     stop_cilium_vip: "192.168.1.109"
-                  - name: phoenix
-                    start_cilium_vip: "192.168.1.111"
-                    stop_cilium_vip: "192.168.1.119"
+                  #- name: phoenix
+                  #  start_cilium_vip: "192.168.1.111"
+                  #  stop_cilium_vip: "192.168.1.119"
 
     template:
       metadata:
@@ -148,9 +185,9 @@ applicationsets:
                   - name: andromeda
                     message: "Welcome to the PRODUCTION cluster: Andromeda 🚀"
                     replicas: 3
-                  - name: phoenix
-                    message: "Welcome to the STAGING cluster: Phoenix 🔥"
-                    replicas: 1
+                  #- name: phoenix
+                  #  message: "Welcome to the STAGING cluster: Phoenix 🔥"
+                  #  replicas: 1
 
     template:
       metadata:

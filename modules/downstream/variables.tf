@@ -4,11 +4,11 @@ locals {
   ubuntu_name      = "resolute"
   clone            = "ubuntu-${local.ubuntu_version}-cloudinit"
   master_cores     = 2
-  worker_cores     = 2
+  worker_cores     = 4
   master_memory    = 4096
-  worker_memory    = 4096
+  worker_memory    = 8192
   master_disk      = "30G"
-  worker_disk      = "30G"
+  worker_disk      = "60G"
   storage          = var.is_prod ? "mypool" : "local-lvm"
   k8s_masters_list = join(" ", [for k8s_master in var.k8s_masters : k8s_master.ip])
   k8s_workers_list = join(" ", [for k8s_worker in var.k8s_workers : k8s_worker.ip])
