@@ -106,9 +106,9 @@ resource "proxmox_vm_qemu" "k8s_master" {
   target_node = each.value.target_node
   agent       = 1
   cpu {
-    cores = local.master_cores
+    cores = each.value.cores
   }
-  memory           = local.master_memory
+  memory           = each.value.memory
   boot             = "order=scsi0"
   clone            = local.clone
   scsihw           = "virtio-scsi-single"
@@ -198,9 +198,9 @@ resource "proxmox_vm_qemu" "k8s_worker" {
   target_node = each.value.target_node
   agent       = 1
   cpu {
-    cores = local.worker_cores
+    cores = each.value.cores
   }
-  memory           = local.worker_memory
+  memory           = each.value.memory
   boot             = "order=scsi0" # has to be the same as the OS disk of the template
   clone            = local.clone
   scsihw           = "virtio-scsi-single"

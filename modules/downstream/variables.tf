@@ -3,10 +3,6 @@ locals {
   ubuntu_version   = "26.04"
   ubuntu_name      = "resolute"
   clone            = "ubuntu-${local.ubuntu_version}-cloudinit"
-  master_cores     = 2
-  worker_cores     = 4
-  master_memory    = 4096
-  worker_memory    = 8192
   master_disk      = "30G"
   worker_disk      = "60G"
   storage          = var.is_prod ? "mypool" : "local-lvm"
@@ -104,6 +100,8 @@ variable "k8s_masters" {
     cidr_prefix = number
     target_node = string
     cluster     = string
+    cores       = number
+    memory      = number
   }))
 }
 
@@ -115,5 +113,7 @@ variable "k8s_workers" {
     cidr_prefix = number
     target_node = string
     cluster     = string
+    cores       = number
+    memory      = number
   }))
 }
