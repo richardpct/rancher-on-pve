@@ -38,10 +38,9 @@ applicationsets:
     goTemplateOptions: ["missingkey=error"]
 
     generators:
-      - clusters:
-          selector:
-            matchLabels:
-              env: downstream
+      - list:
+          elements:
+            - name: andromeda
 
     template:
       metadata:
@@ -75,18 +74,9 @@ applicationsets:
 #    goTemplateOptions: ["missingkey=error"]
 #
 #    generators:
-#      - merge:
-#          mergeKeys:
-#            - name
-#          generators:
-#            - clusters:
-#                selector:
-#                  matchLabels:
-#                    env: downstream
-#            - list:
-#                elements:
-#                  - name: andromeda
-#                  - name: phoenix
+#      - list:
+#          elements:
+#            - name: phoenix
 #
 #    template:
 #      metadata:
@@ -138,9 +128,9 @@ applicationsets:
                   - name: andromeda
                     start_cilium_vip: "192.168.1.101"
                     stop_cilium_vip: "192.168.1.109"
-                  #- name: phoenix
-                  #  start_cilium_vip: "192.168.1.111"
-                  #  stop_cilium_vip: "192.168.1.119"
+                  - name: phoenix
+                    start_cilium_vip: "192.168.1.111"
+                    stop_cilium_vip: "192.168.1.119"
 
     template:
       metadata:
@@ -165,50 +155,50 @@ applicationsets:
           syncOptions:
             - CreateNamespace=true
 
-  multi-cluster-web:
-    namespace: argocd
+  #multi-cluster-web:
+  #  namespace: argocd
 
-    goTemplate: true
-    goTemplateOptions: ["missingkey=error"]
+  #  goTemplate: true
+  #  goTemplateOptions: ["missingkey=error"]
 
-    generators:
-      - merge:
-          mergeKeys:
-            - name
-          generators:
-            - clusters:
-                selector:
-                  matchLabels:
-                    env: downstream
-            - list:
-                elements:
-                  - name: andromeda
-                    message: "Welcome to the PRODUCTION cluster: Andromeda 🚀"
-                    replicas: 3
-                  #- name: phoenix
-                  #  message: "Welcome to the STAGING cluster: Phoenix 🔥"
-                  #  replicas: 1
+  #  generators:
+  #    - merge:
+  #        mergeKeys:
+  #          - name
+  #        generators:
+  #          - clusters:
+  #              selector:
+  #                matchLabels:
+  #                  env: downstream
+  #          - list:
+  #              elements:
+  #                - name: andromeda
+  #                  message: "Welcome to the PRODUCTION cluster: Andromeda 🚀"
+  #                  replicas: 1
+  #                - name: phoenix
+  #                  message: "Welcome to the STAGING cluster: Phoenix 🔥"
+  #                  replicas: 1
 
-    template:
-      metadata:
-        name: 'simple-web-{{ .name }}'
-      spec:
-        project: default
-        source:
-          repoURL: 'https://github.com/richardpct/helm-example.git'
-          targetRevision: HEAD
-          path: web
-          helm:
-            values: |-
-              message: "{{ .message }}"
-              host: "{{ .name }}.${domain}"
-              replicaCount: {{ .replicas }}
-        destination:
-          name: '{{ .name }}'
-          namespace: web
-        syncPolicy:
-          automated:
-            prune: true
-            selfHeal: true
-          syncOptions:
-            - CreateNamespace=true
+  #  template:
+  #    metadata:
+  #      name: 'simple-web-{{ .name }}'
+  #    spec:
+  #      project: default
+  #      source:
+  #        repoURL: 'https://github.com/richardpct/helm-example.git'
+  #        targetRevision: HEAD
+  #        path: web
+  #        helm:
+  #          values: |-
+  #            message: "{{ .message }}"
+  #            host: "{{ .name }}.${domain}"
+  #            replicaCount: {{ .replicas }}
+  #      destination:
+  #        name: '{{ .name }}'
+  #        namespace: web
+  #      syncPolicy:
+  #        automated:
+  #          prune: true
+  #          selfHeal: true
+  #        syncOptions:
+  #          - CreateNamespace=true

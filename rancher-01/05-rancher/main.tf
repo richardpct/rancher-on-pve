@@ -11,6 +11,6 @@ module "rancher" {
   argocd_pass         = var.argocd_pass
   harbor_pass         = var.harbor_pass
   ceph_cluster_id     = var.ceph_cluster_id
-  #downstream_clusters = ["andromeda", "phoenix"]
-  downstream_clusters = ["andromeda"]
+  downstream_clusters = ["andromeda", "phoenix"]
+  #downstream_clusters = ["andromeda"]
 }
