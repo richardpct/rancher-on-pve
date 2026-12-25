@@ -231,7 +231,13 @@ resource "proxmox_vm_qemu" "k8s_worker" {
       scsi1 {
         disk {
           storage = local.storage
-          size    = "50G"
+          size    = local.pxdata_disk
+        }
+      }
+      scsi2 {
+        disk {
+          storage = local.storage
+          size    = local.pxmetadata_disk
         }
       }
     }

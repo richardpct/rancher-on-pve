@@ -6,6 +6,8 @@ locals {
   master_disk      = "30G"
   worker_disk      = "60G"
   storage          = var.is_prod ? "mypool" : "local-lvm"
+  pxdata_disk      = "50G"
+  pxmetadata_disk  = "64G"
   k8s_masters_list = join(" ", [for k8s_master in var.k8s_masters : k8s_master.ip])
   k8s_workers_list = join(" ", [for k8s_worker in var.k8s_workers : k8s_worker.ip])
   cluster_type     = "downstream"
