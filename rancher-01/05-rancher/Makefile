@@ -31,8 +31,6 @@ plan: init ## Dry run
 destroy: ## Destroy the infrastructure
 	. $(SECRET_ENV) && \
 	tofu state ls | while read; do tofu state rm $$REPLY; done
-	. $(SECRET_ENV) && \
-	tofu destroy -auto-approve && make destroy -C ../04-upstream
 
 .PHONY: clean
 clean: ## Clean
